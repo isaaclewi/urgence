@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0B1E3D">
     <title>@yield('title', 'CongoAssist — Espace Équipe')</title>
     <link rel="icon" href="{{ asset('medias/Clogo.jpg') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,6 +50,7 @@
             grid-template-columns: var(--sidebar-w) 1fr;
             grid-template-rows: var(--header-h) 1fr;
             min-height: 100vh;
+            min-height: 100dvh;
         }
 
         /* ── HEADER ── */
@@ -384,11 +386,96 @@
             display: flex; justify-content: flex-end; gap: 8px;
         }
 
-        /* ── RESPONSIVE ── */
+        /* ── RESPONSIVE : menu tiroir façon Android ── */
+        html { -webkit-text-size-adjust: 100%; }
+        html, body { max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+        .app-main { min-width: 0; }
+        .app-main img, .app-main video, .app-main canvas { max-width: 100%; }
+        .app-burger, .app-backdrop { display: none; }
+        .header-left { display: flex; align-items: center; min-width: 0; }
+
+        @media (max-width: 992px) {
+            body { display: block; }
+            body.nav-locked { overflow: hidden; }
+
+            .app-header {
+                position: sticky; top: 0; z-index: 60;
+                height: calc(var(--header-h) + env(safe-area-inset-top));
+                padding: env(safe-area-inset-top) 12px 0 4px;
+                transform: translateZ(0);
+            }
+            .header-brand { width: auto; padding: 0 8px; }
+
+            .app-burger {
+                display: inline-flex; align-items: center; justify-content: center;
+                width: 44px; height: 44px; flex-shrink: 0;
+                background: none; border: 0; border-radius: 10px;
+                color: #fff; cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .app-burger:active { background: rgba(255,255,255,.12); }
+            .app-burger svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+            .app-sidebar {
+                position: fixed; top: 0; left: 0; bottom: 0;
+                width: min(82vw, 300px);
+                height: 100vh; height: 100dvh;
+                z-index: 200;
+                transform: translateX(-100%);
+                transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+                padding-top: calc(20px + env(safe-area-inset-top));
+                padding-bottom: calc(20px + env(safe-area-inset-bottom));
+                overscroll-behavior: contain;
+                touch-action: pan-y;
+                -webkit-overflow-scrolling: touch;
+            }
+            body.nav-open .app-sidebar { transform: translateX(0); box-shadow: 8px 0 32px rgba(0,0,0,.35); }
+
+            .app-backdrop {
+                display: block;
+                position: fixed; inset: 0; z-index: 190;
+                background: rgba(0,0,0,.5);
+                opacity: 0; visibility: hidden;
+                transition: opacity .25s, visibility .25s;
+            }
+            body.nav-open .app-backdrop { opacity: 1; visibility: visible; }
+
+            .sidebar-link { min-height: 46px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+            /* Plus de défilement imbriqué : la page défile d'un seul bloc */
+            .app-main { overflow: visible; padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
+        }
+
         @media (max-width: 768px) {
-            body { grid-template-columns: 1fr; }
-            .app-sidebar { display: none; }
-            .app-main { padding: 16px; }
+            /* Champs et boutons faciles à toucher (16 px = pas de zoom Android) */
+            .app-main input, .app-main select, .app-main textarea { font-size: 16px; }
+            .btn { min-height: 44px; justify-content: center; }
+            .btn-sm { min-height: 40px; }
+
+            /* Grilles écrites directement dans les pages */
+            .app-main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+            .map-container { height: 280px; }
+            #detailMap { height: 300px !important; }
+            .cc-header { flex-wrap: wrap; gap: 8px; }
+            .cc-body { padding: 16px; }
+            .modal-box { max-height: 90vh; max-height: 90dvh; }
+
+            /* Tableaux -> cartes */
+            .rt, .rt tbody, .rt tr, .rt td { display: block; width: 100%; }
+            .rt thead { display: none; }
+            .rt tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+            .rt tr:last-child { border-bottom: 0; }
+            .rt td { padding: 5px 0 !important; border: 0 !important; text-align: left !important; white-space: normal !important; max-width: none !important; min-width: 0 !important; }
+            .rt td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1px; }
+            .rt td:first-child::before { display: none; }
+            .rt td.rt-actions { margin-top: 6px; padding-top: 12px !important; border-top: 1px dashed var(--border) !important; display: flex; flex-wrap: wrap; gap: 8px; }
+            .rt td.rt-actions .btn, .rt td.rt-actions form { flex: 1 1 120px; }
+            .rt td.rt-actions form .btn { width: 100%; }
+        }
+
+        @media (max-width: 560px) {
+            .header-badge, .header-user span { display: none; }
+            .page-title { font-size: 18px; }
         }
 
         /* ── ANIMATIONS ── */
@@ -404,10 +491,16 @@
 
 {{-- ── HEADER ── --}}
 <header class="app-header">
-    <a href="{{ route('equipe.dashboard') }}" class="header-brand">
-        <div class="brand-mark"><span>C</span></div>
-        <span class="brand-name">Congo<em>Assist</em></span>
-    </a>
+    <div class="header-left">
+        <button class="app-burger" id="app-burger" type="button"
+                aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="app-sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="{{ route('equipe.dashboard') }}" class="header-brand">
+            <div class="brand-mark"><span>C</span></div>
+            <span class="brand-name">Congo<em>Assist</em></span>
+        </a>
+    </div>
     <div class="header-right">
         <span class="header-badge">Équipe terrain</span>
         <div class="header-user">
@@ -423,8 +516,9 @@
     </div>
 </header>
 
-{{-- ── SIDEBAR ── --}}
-<aside class="app-sidebar">
+{{-- ── SIDEBAR (tiroir sur mobile) ── --}}
+<div class="app-backdrop" id="app-backdrop"></div>
+<aside class="app-sidebar" id="app-sidebar" aria-label="Navigation principale">
     <div class="sb-section-label">Navigation</div>
 
     <a href="{{ route('equipe.dashboard') }}" class="sidebar-link {{ request()->routeIs('equipe.dashboard') ? 'active' : '' }}">
@@ -501,6 +595,56 @@
 
 <script>
     feather.replace({ width: 16, height: 16 });
+
+    // ── Menu tiroir ──
+    (function () {
+        var body = document.body, burger = document.getElementById('app-burger'),
+            backdrop = document.getElementById('app-backdrop'), sidebar = document.getElementById('app-sidebar');
+
+        function setOpen(open) {
+            body.classList.toggle('nav-open', open);
+            body.classList.toggle('nav-locked', open);
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        }
+        burger.addEventListener('click', function () { setOpen(!body.classList.contains('nav-open')); });
+        backdrop.addEventListener('click', function () { setOpen(false); });
+        sidebar.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+        window.addEventListener('resize', function () { if (window.innerWidth > 992) setOpen(false); });
+
+        var startX = null;
+        sidebar.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        sidebar.addEventListener('touchend', function (e) {
+            if (startX !== null && startX - e.changedTouches[0].clientX > 60) setOpen(false);
+            startX = null;
+        });
+    })();
+
+    // ── Tableaux : libellés pour l'affichage en cartes (lignes dynamiques comprises) ──
+    (function () {
+        function enhance(t) {
+            if (t.hasAttribute('data-rs-off')) return;
+            var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) {
+                return th.textContent.replace(/\s+/g, ' ').trim();
+            });
+            t.classList.add('rt');
+            Array.prototype.forEach.call(t.querySelectorAll('tbody > tr'), function (tr) {
+                Array.prototype.forEach.call(tr.children, function (td, i) {
+                    if (td.tagName !== 'TD' || td.colSpan > 1 || td.hasAttribute('data-label') || td.classList.contains('rt-actions')) return;
+                    if (heads[i]) td.setAttribute('data-label', heads[i]); else td.classList.add('rt-actions');
+                });
+            });
+        }
+        function run() { Array.prototype.forEach.call(document.querySelectorAll('.app-main table.data-table'), enhance); }
+        var q = false;
+        function schedule() { if (q) return; q = true; requestAnimationFrame(function () { q = false; run(); }); }
+        document.addEventListener('DOMContentLoaded', function () {
+            run();
+            var m = document.querySelector('.app-main');
+            if (m && window.MutationObserver) new MutationObserver(schedule).observe(m, { childList: true, subtree: true });
+        });
+    })();
 </script>
 @stack('scripts')
 @include('partials.notif-widget')

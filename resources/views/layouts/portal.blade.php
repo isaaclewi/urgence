@@ -1,8 +1,22 @@
 @php
-    // Détection du portail à partir de la session existante
-    $portal = request()->is('agent', 'agent/*') ? 'agent'
-            : (request()->is('equipe', 'equipe/*') ? 'equipe'
-            : (request()->is('admin', 'admin/*') ? 'admin' : 'service'));
+    // Portail : d'abord l'URL, sinon la session (pages partagées : notifications, messagerie…)
+    if (request()->is('agent', 'agent/*')) {
+        $portal = 'agent';
+    } elseif (request()->is('equipe', 'equipe/*')) {
+        $portal = 'equipe';
+    } elseif (request()->is('admin', 'admin/*')) {
+        $portal = 'admin';
+    } elseif (request()->is('services', 'services/*')) {
+        $portal = 'service';
+    } elseif (session()->has('admin_nom')) {
+        $portal = 'admin';
+    } elseif (session()->has('equipe_nom')) {
+        $portal = 'equipe';
+    } elseif (session()->has('agent_nom')) {
+        $portal = 'agent';
+    } else {
+        $portal = 'service';
+    }
 
     $identity = match ($portal) {
         'agent'  => ['nom' => session('agent_nom', 'Agent'),    'photo' => null,                     'role' => 'Agent · ' . session('agent_matricule')],
@@ -50,7 +64,8 @@
                 width: min(82vw, 300px) !important;
                 max-width: 100%;
                 display: flex; flex-direction: column;
-                overflow-y: auto;
+                overflow: hidden;
+                height: 100vh; height: 100dvh;
                 transform: translateX(-100%);
                 transition: transform .28s cubic-bezier(.4, 0, .2, 1);
                 z-index: 200;
@@ -91,6 +106,22 @@
                 -webkit-tap-highlight-color: transparent;
             }
 
+            /* Tiroir : logo en haut, liens qui défilent, Déconnexion toujours visible en bas */
+            .ds-sidebar-stripe, .ds-brand { flex: 0 0 auto; }
+            .ds-nav {
+                flex: 1 1 auto; min-height: 0;
+                overflow-y: auto; -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
+            .ds-sidebar-foot {
+                flex: 0 0 auto; margin-top: 0;
+                padding-bottom: calc(12px + env(safe-area-inset-bottom));
+                background: inherit;
+                border-top: 1px solid rgba(255, 255, 255, .12);
+            }
+            .ds-sidebar-foot form { margin: 0; }
+            .ds-sidebar-foot .ds-nav-link { width: 100%; }
+
             /* Liens du menu faciles à toucher */
             .ds-nav-link { min-height: 46px; }
 
@@ -107,6 +138,10 @@
             .ds-sidebar, .ds-backdrop { transition: none; }
         }
     </style>
+
+    {{-- Responsive du contenu (tableaux en cartes, filtres, formulaires, stabilité Android) --}}
+    @include('layouts.partials.responsive')
+
     @stack('styles')
 </head>
 <body class="ds-body">
