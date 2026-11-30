@@ -131,6 +131,32 @@
         .ds-main .ds-stats { grid-template-columns: minmax(0, 1fr); }
         .rs-table .ds-row-actions { grid-template-columns: minmax(0, 1fr); }
     }
+
+    /* ==========================================================
+       Stabilité Android : plus de tremblement ni de glissement latéral
+    ========================================================== */
+    html, body { max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+    html { overscroll-behavior-y: contain; }
+    .ds-shell { min-height: 100vh; min-height: 100dvh; max-width: 100%; }
+    .ds-main-col { max-width: 100%; overflow-x: clip; }
+
+    @media (max-width: 992px) {
+        /* Tiroir : hauteur dynamique (barre d'adresse Chrome) et défilement isolé */
+        .ds-sidebar {
+            height: 100vh; height: 100dvh;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        /* Barre du haut : stable pendant le défilement */
+        .ds-topbar { transform: translateZ(0); -webkit-transform: translateZ(0); }
+        /* Page figée quand le menu est ouvert (sans remonter en haut) */
+        body.ds-locked { overflow: hidden; }
+        /* Liens du menu : zone tactile, pas de surbrillance parasite */
+        .ds-sidebar a, .ds-sidebar button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .ds-nav-link { display: flex; align-items: center; }
+    }
 </style>
 
 <script>
