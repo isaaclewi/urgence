@@ -102,12 +102,12 @@
                         <td><x-badge :type="$i->badgeType()">{{ $i->libelleStatut() }}</x-badge></td>
                         <td>
                             @if(in_array($i->statut, ['inscrit', 'en_cours']))
-                            <form method="POST" action="{{ route('services.vaccinationSuivi.dose', $i->id) }}" style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">
+                            <form method="POST" action="{{ route('services.vaccinationSuivi.dose', $i->id) }}" class="rs-inline" style="margin-bottom:.4rem">
                                 @csrf
                                 <input class="ds-input" type="date" name="prochaine_dose" min="{{ today()->addDay()->format('Y-m-d') }}" title="Date de la prochaine dose (facultatif)" style="width:auto">
                                 <button class="ds-btn ds-btn-primary ds-btn-sm" type="submit" onclick="return confirm('Enregistrer une dose reçue ? La personne sera notifiée.')">+ Dose</button>
                             </form>
-                            <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                            <div class="rs-inline">
                                 <form method="POST" action="{{ route('services.vaccinationSuivi.rappel', $i->id) }}">@csrf
                                     <button class="ds-btn ds-btn-secondary ds-btn-sm" type="submit">Rappel</button>
                                 </form>

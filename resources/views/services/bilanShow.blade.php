@@ -33,10 +33,10 @@
     <div class="ds-stack">
         @foreach($lignes as $titre => $champs)
             <x-card :title="$titre">
-                <dl style="margin:0;display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:10px 16px">
+                <dl class="rs-dl">
                     @foreach($champs as $cle => $libelle)
                         <dt class="ds-muted">{{ $libelle }}</dt>
-                        <dd style="margin:0;white-space:pre-line">{{ filled($valeurs[$cle] ?? null) ? $valeurs[$cle] . ($unites[$cle] ?? '') : '—' }}</dd>
+                        <dd>{{ filled($valeurs[$cle] ?? null) ? $valeurs[$cle] . ($unites[$cle] ?? '') : '—' }}</dd>
                     @endforeach
                 </dl>
             </x-card>

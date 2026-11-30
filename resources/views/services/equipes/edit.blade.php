@@ -35,7 +35,7 @@
             </div>
         </div>
 
-        <div style="margin-top:20px;display:flex;gap:10px">
+        <div class="rs-actions">
             <button class="ds-btn ds-btn-primary" type="submit">Enregistrer</button>
             <a class="ds-btn ds-btn-ghost" href="{{ route('services.equipes.index') }}">Annuler</a>
         </div>
