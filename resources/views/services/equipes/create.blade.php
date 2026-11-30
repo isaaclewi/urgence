@@ -31,7 +31,7 @@
             </div>
         </div>
 
-        <div class="rs-actions">
+        <div style="margin-top:20px;display:flex;gap:10px">
             <button class="ds-btn ds-btn-primary" type="submit">Créer l'équipe</button>
             <a class="ds-btn ds-btn-ghost" href="{{ route('services.equipes.index') }}">Annuler</a>
         </div>

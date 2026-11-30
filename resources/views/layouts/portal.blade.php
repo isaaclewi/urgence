@@ -1,12 +1,8 @@
 @php
-    // Portail : d'abord l'URL, sinon la session (pages partagées : notifications, messagerie…)
+    // Détection du portail à partir de la session existante
     $portal = request()->is('agent', 'agent/*') ? 'agent'
             : (request()->is('equipe', 'equipe/*') ? 'equipe'
-            : (request()->is('admin', 'admin/*') ? 'admin'
-            : (request()->is('services', 'services/*') ? 'service'
-            : (session()->has('admin_nom') ? 'admin'
-            : (session()->has('equipe_nom') ? 'equipe'
-            : (session()->has('agent_nom') ? 'agent' : 'service')))));
+            : (request()->is('admin', 'admin/*') ? 'admin' : 'service'));
 
     $identity = match ($portal) {
         'agent'  => ['nom' => session('agent_nom', 'Agent'),    'photo' => null,                     'role' => 'Agent · ' . session('agent_matricule')],
@@ -111,10 +107,6 @@
             .ds-sidebar, .ds-backdrop { transition: none; }
         }
     </style>
-
-    {{-- Responsive du contenu (tableaux en cartes, filtres, formulaires, stabilité Android) --}}
-    @include('layouts.partials.responsive')
-
     @stack('styles')
 </head>
 <body class="ds-body">

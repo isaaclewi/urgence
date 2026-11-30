@@ -2,8 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0B1E3D">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion — CongoAssist</title>
     <link rel="icon" href="{{ asset('medias/Clogo.jpg') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,8 +244,7 @@
         @media (max-width: 768px) {
             body { grid-template-columns: 1fr; }
             .left-panel { display: none; }
-            .right-panel { padding: 2.5rem 1.5rem calc(2rem + env(safe-area-inset-bottom)); justify-content: flex-start; padding-top: calc(3rem + env(safe-area-inset-top)); min-height: 100dvh; }
-            input, select, textarea { font-size: 16px; }
+            .right-panel { padding: 2.5rem 1.5rem; justify-content: flex-start; padding-top: 3rem; }
         }
     </style>
 </head>
